@@ -2,6 +2,7 @@
 
 static volatile unsigned char *VGA = (volatile unsigned char *)0x08000000;
 
+// sets all pixels in the screen to black
 void clearScreen(void){
     // Rensa samma buffertområde som i kursens demo
     for (int i = 0; i < VGA_WIDTH * VGA_BUFFER_ROWS; i++) {

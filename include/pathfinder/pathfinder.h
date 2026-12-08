@@ -10,7 +10,6 @@ int dfs(node **matrix, int dim);
 int dijkstra(node **matrix, int dim);
 
 /* Algoritmen lämnar sin funna väg till huvudprogrammet. */
-void pathFound(node **matrix, int dim,
-               const int *reversePath, int length);
+void pathFound(node **matrix, int dim, const int *reversePath, int length);
 
 #endif

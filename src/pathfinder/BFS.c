@@ -1,4 +1,10 @@
-/* Anpassad med hjälp av ChatGPT. */
+//----------------------------------------
+//---- Breadth First Search algorithm ----
+//----------------------------------------
+/* Original author Oscar Jernemalm & Viktor Tylus*/
+/* Adjusted to fit the solution by GPT 6.1 */
+
+
 #include "pathfinder/pathfinder.h"
 
 int bfs(node **matrix, int dim)

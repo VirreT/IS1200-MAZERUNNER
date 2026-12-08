@@ -6,8 +6,7 @@
 
 #include "maze/walls.h"
 
-void buildWalls(node **matrix, int dim,
-                unsigned int (*randomValue)(void))
+void buildWalls(node **matrix, int dim, unsigned int (*randomValue)(void))
 {
     if (!matrix || !randomValue || dim <= 0)
         return;
@@ -23,15 +22,13 @@ void buildWalls(node **matrix, int dim,
         int vertical = (int)(randomValue() % 2u);
 
         int length =
-            2 + (int)(randomValue() %
-                      (unsigned int)(dim / 8 + 2));
+            2 + (int)(randomValue() % (unsigned int)(dim / 8 + 2));
 
         /* Längre sträckor får ibland en öppning. */
         int gap = -1;
 
         if (length >= 5)
-            gap = 1 + (int)(randomValue() %
-                            (unsigned int)(length - 2));
+            gap = 1 + (int)(randomValue() % (unsigned int)(length - 2));
 
         for (int k = 0; k < length; k++) {
             int r = row + (vertical ? k : 0);

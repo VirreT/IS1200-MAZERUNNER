@@ -1,3 +1,9 @@
+//----------------------------
+//---- Dijkstra algorithm ----
+//----------------------------
+/* Original author Oscar Jernemalm & Viktor Tylus*/
+/* Adjusted to fit the solution by GPT 6.1 */
+
 #include <limits.h>
 #include "pathfinder/pathfinder.h"
 
