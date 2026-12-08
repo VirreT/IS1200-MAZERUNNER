@@ -27,19 +27,22 @@ void buildWalls(node **matrix, int dim, unsigned int (*randomValue)(void))
 
         int gap = -1;
 
-        if (length >= 5)
-            gap = 1 + (int)(randomValue() % (unsigned int)(length - 2));
+        if (length >= 5) 
+            gap = 1 + (int)(randomValue() % (unsigned int)(length - 2)); //for segments of at least five cells, choose a gap that is not at either end.
 
-        for (int k = 0; k < length; k++) {
-            int r = row + (vertical ? k : 0);
-            int c = column + (vertical ? 0 : k);
+        for (int k = 0; k < length; k++) { // visit each position in the wall segment
+        // vertical == 1: increase row by k, keeping column unchanged (down).
+        // vertical == 0: increase column by k, keeping row unchanged (right).
+            int r = row + (vertical ? k : 0); //move down if vertical
+            int c = column + (vertical ? 0 : k); //move right if horizontal
 
             if (r >= dim || c >= dim)
-                break;
+                break; //stop extending the wall if it reaches outside the maze.
 
             if (k == gap)
-                continue;
+                continue; //skip this position to leave a gap in the wall.
 
+            // Mark the cell as a wall unless it is the start or destination.
             if (matrix[r][c].weight != 'S' &&
                 matrix[r][c].weight != 'D')
                 matrix[r][c].weight = '#';
