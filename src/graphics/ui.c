@@ -25,7 +25,7 @@ void drawInstructions(void){
 }
 
 void drawComparison(const char *const algorithmNames[], const int resultStatus[], const int resultSteps[], const int resultCost[]){
-    /* Tabellen ersätter algoritminstruktionerna. */
+    // Tabellen ersätter algoritminstruktionerna.
     drawRectangle(208, 24, 112, 64, COLOR_BLACK);
 
     drawText(208, 4, "ALL", COLOR_WHITE);
