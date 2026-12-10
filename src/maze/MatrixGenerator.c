@@ -7,14 +7,17 @@
 static node cells[MAX_SIZE][MAX_SIZE];
 static node *matrix[MAX_SIZE];
 
-static unsigned int randomState = 123456789u;
+static unsigned int randomState = 123456789u; //00000111 01011011 11001101 00010101
 
+//each time we run we start with the latest value that was outputed
 static unsigned int nextRandom(void)
 {
+    //XOR shift 
     randomState ^= randomState << 13;
     randomState ^= randomState >> 17;
     randomState ^= randomState << 5;
 
+    //return the pseudorandom value
     return randomState;
 }
 
@@ -23,6 +26,7 @@ node **generateMaze(int dim, int wallsOn)
     if (dim < 8 || dim > MAX_SIZE)
         return 0;
 
+        //walls, weights 
     for (int row = 0; row < dim; row++) {
         matrix[row] = cells[row];
 
