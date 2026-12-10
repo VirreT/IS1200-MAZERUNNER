@@ -17,7 +17,7 @@ void buildWalls(node **matrix, int dim, unsigned int (*randomValue)(void))
     if (segments < 5)
         segments = 5; //ensure that at least 5 wall segments are attempted.
 
-        /* wall generation */
+        /* wall generation, position, direction and length */
     for (int segment = 0; segment < segments; segment++) { //attempt to create one wall segment per iteration of the loop
         int row = (int)(randomValue() % (unsigned int)dim); //choose a random starting row within the maze
         int column = (int)(randomValue() % (unsigned int)dim); //choose a random starting column within the maze.
@@ -25,9 +25,9 @@ void buildWalls(node **matrix, int dim, unsigned int (*randomValue)(void))
 
         int length = 2 + (int)(randomValue() % (unsigned int)(dim / 8 + 2)); //choose a random wall length between 2 and dim / 8 + 3 cells.
 
-        int gap = -1;
+        int gap = -1; 
 
-        if (length >= 5) 
+        if (length >= 5) // 
             gap = 1 + (int)(randomValue() % (unsigned int)(length - 2)); //for segments of at least five cells, choose a gap that is not at either end.
 
         for (int k = 0; k < length; k++) { // visit each position in the wall segment
@@ -43,9 +43,9 @@ void buildWalls(node **matrix, int dim, unsigned int (*randomValue)(void))
                 continue; //skip this position to leave a gap in the wall.
 
             // Mark the cell as a wall unless it is the start or destination.
-            if (matrix[r][c].weight != 'S' &&
-                matrix[r][c].weight != 'D')
+            if (matrix[r][c].weight != 'S' && matrix[r][c].weight != 'D'){
                 matrix[r][c].weight = '#';
+            }
         }
     }
 }
